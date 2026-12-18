@@ -183,7 +183,8 @@ const CH=[
 {id:"SELCAN DÖKMEN",f:1,sk:["#dda681","#bb8060","#efc3a0"],h:["#2c2022","#1b1315","#54403f"],hair:"bun",lip:"#c4605f",m:"T",gl:"#2b2026",glH:"#7a5a4a",glT:"round",top:greyTee,sl:"tee",ac:"#a9abb3",pt:"#2f3c5c",nail:"#4a1f35"},
 {id:"FURKAN ADEM ÖZ",sk:["#d89c74","#b4764f","#ecbb95"],h:["#33241f","#201512","#5e453a"],hair:"tex",brow:1,lip:"#a9604f",m:1,sb:1,gl:"#b9bdc6",glT:"sun",lens:["#1d2233","#343d59","#7f8fb5"],top:stoneTee,sl:"tee",ac:"#d6cfbf",pt:"#25304f"},
 {id:"GÜLÇİN CANKIZ ELİBOL",f:1,sk:["#efc0a0","#d09a7c","#fcdcc4"],h:["#2c2020","#1c1415","#503a36"],hair:"ombre",lip:"#c9686a",m:"T",top:blackJacket,sl:"long",ac:"#24242d",pt:"#3d3f4d",high:"#1b1b22",ear:"#e6d3a0"},
-{id:"ONUR KUTLUOĞLU",sk:SK.b,h:["#2b2020","#1b1315","#4f3d3b"],hair:"full",brow:1,lip:"#c4776a",m:0,beard:1,bsm:1,gl:"#141218",glH:"#4a4754",glT:"round",top:blackSweat,sl:"long",ac:"#24232c",pt:"#4b5f86",ear:"#3a3c48"}
+{id:"ONUR KUTLUOĞLU",sk:SK.b,h:["#2b2020","#1b1315","#4f3d3b"],hair:"full",brow:1,lip:"#c4776a",m:0,beard:1,bsm:1,gl:"#141218",glH:"#4a4754",glT:"round",top:blackSweat,sl:"long",ac:"#24232c",pt:"#4b5f86",ear:"#3a3c48"},
+{id:"EREN YÜNÜR",sk:["#f4c9a8","#d99f7c","#fbd9bb"],h:["#34241c","#1c1216","#553d30"],hair:"eren",brow:1,browc:"#2e1f18",lip:"#a85c52",m:0,top:henley,sl:"roll",cuff:"#33323d",ac:"#24232b",pt:"#3b5b8c"}
 ];
 function plaid(p,x,y,w,h){for(let j=0;j<h;j++)for(let i=0;i<w;i++){const a=i%4,b=j%4;p(x+i,y+j,1,1,a==0&&b==0?"#2a2f55":a==0?"#5268c4":b==0?"#6b5048":a==2&&b==2?"#b9c2e6":"#eef0f6")}
  p(x+w/2,y+3,1,h-3,"#c9cede");p(x+w/2-4,y,4,3,"#dfe3f2");p(x+w/2+1,y,5,3,"#dfe3f2");p(x+w/2-1,y,3,3,"#f0c19d")}
@@ -214,6 +215,8 @@ function blackJacket(p,x,y,w,h){p(x,y,w,h,"#24242d");const m=x+(w>>1);for(let j=
 function turtle(p,x,y,w,h){p(x,y,w,h,"#f4f1ed");p(x,y,2,h,"#dcd6d0");for(let i=3;i<w;i+=3)p(x+i,y+5,1,h-7,"#e9e4de");p(x,y+h-3,w,1,"#d3ccc5")}
 function blackSweat(p,x,y,w,h){p(x,y,w,h,"#24232c");for(let i=0;i<10;i++){p(x+4-i*.3,y+i,1,1,"#4b4858");p(x+w-5+i*.3,y+i,1,1,"#4b4858")}p(x+w/2-3,y,8,1,"#4b4858");p(x,y+h-2,w,2,"#35333f")}
 
+function henley(p,x,y,w,h){p(x,y,w,h,"#24232b");p(x,y,2,h,"#19181f");const m=x+(w>>1)+1;p(m-5,y,11,2,"#33323d");p(m-5,y+2,10,1,"#33323d");p(m-1,y+2,3,1,"#f0c19d");for(let i=0;i<9;i++)p(m,y+3+i,1,1,i%3==1?"#a3a3b0":"#3b3a46")}
+const EREN="E,4,5,2 F,6,5,3 E,9,5,1 E,11,5,12 F,23,5,1 E,24,5,3 E,4,6,1 F,5,6,1 E,6,6,4 F,22,6,1 E,23,6,4 E,4,7,1 F,5,7,1 E,6,7,4 E,25,7,2 E,4,8,3 E,25,8,2 F,4,9,1 E,5,9,2 E,25,9,2 F,4,10,1 E,5,10,2 J,12,10,3 J,21,10,3 E,25,10,2 E,4,11,3 J,11,11,5 J,20,11,5 E,25,11,2 E,4,12,3 E,26,12,1 E,4,13,3 E,26,13,1 E,4,14,3 E,26,14,1 E,4,15,3 E,26,15,1 P,7,16,1 E,26,16,1 P,7,17,1 P,7,18,1 P,26,18,1 P,7,19,2 P,25,19,2 P,7,20,3 R,13,20,1 P,14,20,7 R,21,20,1 P,24,20,3 P,7,21,2 R,9,21,1 P,10,21,1 R,12,21,1 S,13,21,1 P,14,21,7 S,21,21,1 R,22,21,1 P,24,21,1 R,25,21,1 P,26,21,1 P,7,22,3 R,10,22,1 P,11,22,3 S,14,22,7 P,21,22,6 P,7,23,5 R,12,23,1 P,13,23,2 T,15,23,5 P,20,23,2 R,22,23,1 P,23,23,4 P,8,24,8 R,16,24,3 P,19,24,7 P,9,25,4 R,13,25,1 P,14,25,8 R,22,25,1 P,23,25,3 P,10,26,15";
 const CW=64,CHH=100,OX=16,OY=12;
 function limb(p,x1,y1,x2,y2,t,c){const n=Math.ceil(Math.max(Math.abs(x2-x1),Math.abs(y2-y1),1));for(let i=0;i<=n;i++)p(x1+(x2-x1)*i/n-t/2,y1+(y2-y1)*i/n-t/2,t,t,c)}
 function drawChar(c,pose,t,cap){
@@ -229,7 +232,7 @@ function drawChar(c,pose,t,cap){
   limb(p,dx,sy+3,ex,ey,w,c.sl=="none"?sk:cl);
   if(c.sl=="tee"||c.sl=="short")limb(p,dx+Math.sin(a)*6,sy+3+Math.cos(a)*6,ex,ey,w-1,sk);
   limb(p,ex,ey,wx,wy,w-1,c.sl=="long"?cl:sk);
-  if(c.sl=="roll")limb(p,ex,ey,ex+Math.sin(a+b)*2,ey+Math.cos(a+b)*2,w,d?cl:"#5d5d6e");
+  if(c.sl=="roll")limb(p,ex,ey,ex+Math.sin(a+b)*2,ey+Math.cos(a+b)*2,w,d?cl:c.cuff||"#5d5d6e");
   if(c.tat&&!d)for(let i=1;i<7;i++)p(ex+Math.sin(a+b)*i+(i%2?-1:1),ey+Math.cos(a+b)*i,i%3?1:2,1,"#3a4550");
   if(c.wrist)limb(p,wx,wy,wx,wy,d?0:4,c.wrist);
   if(c.tat&&d)limb(p,wx,wy,wx,wy,4,"#17151c");
@@ -351,6 +354,9 @@ function hairFront(k,p,h0,h1,h2,s0,s2){
   for(let y=20;y<45;y++){const t=(y-20)/25,c=C[Math.min(4,t*5|0)],d=C[Math.max(0,(t*5|0)-1)],e=C[Math.min(4,(t*5|0)+1)],o=y>28?2:y>23?1:0,n=y>41?(y-41)*2:0,L=2-o-(y>33?1:0);
    const w=7-(n>>1)+(y>30?1:0);p(L+(n>>1),y,w-(n>>1),1,c);p(26+(n>>1),y,w-1-(n>>1),1,c);p(L+2,y,1,1,d);if(y>25){p(L+5,y,1,1,e);p(28,y,1,1,e);p(30,y,1,1,d)}}
   p(0,45,2,2,C[4]);p(4,45,1,2,C[3]);p(28,45,1,2,C[4]);p(31,44,1,2,C[3])}
+ if(k=="eren"){p(11,-3,11,1,h0);p(8,-2,17,1,h0);p(6,-1,20,2,h0);p(5,1,21,2,h0);p(4,3,23,2,h0);
+  for(const[x,y]of[[12,-2],[17,-2],[9,-1],[14,0],[20,0],[7,1],[11,2],[16,2],[22,2],[6,3],[19,4]])p(x,y,3,1,h2);
+  const K={E:h0,F:h2,J:"#2e1f18",P:"#3c2a21",R:"#5a4234",S:"#a85c52",T:"#cf8577"};for(const q of EREN.split(" ")){const[a,x,y,n]=q.split(",");p(+x,+y,+n,1,K[a])}}
  if(k=="full"){p(10,-3,13,2,h0);p(7,-2,19,3,h0);p(5,0,23,3,h0);p(4,2,25,3,h0);p(3,4,8,4,h0);p(3,7,5,4,h0);p(4,11,3,5,h0);p(24,4,5,3,h0);p(26,6,3,5,h0);p(26,11,1,5,h0);p(11,5,5,1,h0);p(21,5,4,1,h0);p(3,8,1,5,h0);
   for(const[x,y]of[[12,-2],[17,-2],[9,0],[14,0],[20,0],[24,1],[7,2],[12,2],[17,2],[22,2],[5,5],[6,8]]){p(x,y,2,1,h2);p(x+1,y+1,2,1,h2)}}
  if(k=="curl"){dome(0);p(8,5,6,2,h0);p(8,7,3,2,h0);p(21,5,7,3,h0);side(30,4,2);p(1,18,6,8,h0);p(-1,25,7,6,h0);p(1,31,6,4,h0);p(-2,33,4,4,h0);p(26,18,5,7,h0);p(27,25,6,6,h0);p(26,31,5,4,h0);p(30,34,4,3,h0);for(const[x,y]of[[1,20],[0,26],[2,30],[-1,34],[4,27],[28,20],[30,26],[27,31],[31,34]]){p(x,y,2,1,h2);p(x+1,y+1,1,2,h2)}for(let i=0;i<5;i++)p(7+i*3,1+(i%2),2,1,h2);p(24,3,2,2,h2)}
